@@ -68,13 +68,13 @@ jobs:
           else
             echo "No signing key: the APK is signed with this runner's debug key."
           fi
-      - name: Lint and build the APK
+      - name: Test, lint and build the APK
         working-directory: android
         env:
           SCARY_KEYSTORE_PASSWORD: ${{ secrets.SCARY_KEYSTORE_PASSWORD }}
           SCARY_KEY_ALIAS: ${{ secrets.SCARY_KEY_ALIAS }}
           SCARY_KEY_PASSWORD: ${{ secrets.SCARY_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon :app:lintDebug :app:assembleRelease
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
       - name: Upload the APK
         uses: actions/upload-artifact@v7
         with:
