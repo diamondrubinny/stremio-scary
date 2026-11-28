@@ -19,6 +19,8 @@
 - ☐ **ניגון וידאו אמיתי** (לא נבדק — אין מקורות בסביבת הבדיקה).
 - ☐ Firefox, Safari, מובייל אמיתי; ערבית, רוסית, פורטוגזית בעין.
 - ☐ אפליקציית Android על מכשיר וטלוויזיה (נבנתה, לא הורצה) — [ANDROID.md](ANDROID.md).
+- ☐ "צפייה ב-Stremio" מתוך SCARY ל-Android TV פותחת כאן את עמוד הסרט, הסדרה והפרק (`scaryweb:`), כולל כשהאפליקציה
+  כבר פתוחה וכשנעילת ההורים פעילה — על טלוויזיה אמיתית.
 - ✔ CI ב-GitHub רץ וירוק (בדיקות, lint, בנייה, `pnpm install --frozen-lockfile`).
 - ✔ פורסם ב-GitHub Pages: https://diamondrubinny.github.io/stremio-scary/ — נבדק בדפדפן (26.11.2026): 5 מסכים, בלי בקשות
   שבורות, בלי שגיאות ובלי הפרות CSP; פניות רק ל-GitHub Pages, ‏Cinemeta/metahub ו-WatchHub.

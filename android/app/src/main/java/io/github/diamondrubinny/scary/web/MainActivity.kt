@@ -48,6 +48,9 @@ import kotlin.concurrent.thread
  * The web app's files are served to the WebView under [APP_ORIGIN], a secure address that exists only inside this
  * app, so the page has the storage and the cryptography a secure page has (the parental PIN needs both). The WebView
  * shows that address and nothing else: any other link opens in the device's browser.
+ *
+ * Another app may open the app at a film's page ([DeepLinks]); the page is one of the web app's own, with its own
+ * parental lock.
  */
 class MainActivity : ComponentActivity() {
     private lateinit var root: FrameLayout
@@ -143,9 +146,28 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
-            webView.loadUrl(START_URL)
+        when {
+            // Opened anew: at the page a link asked for, or at the start.
+            savedInstanceState == null -> webView.loadUrl(linkedPage(intent) ?: START_URL)
+            // Brought back by the system: where the viewer was, not where the first link pointed.
+            webView.restoreState(savedInstanceState) == null -> webView.loadUrl(START_URL)
         }
+    }
+
+    /** A link that arrives while the app is open (the activity is the only one of its kind): its page is shown. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val address = linkedPage(intent) ?: return
+        exitFullscreen()
+        // The same address again would only load the app anew; a different one is a step inside the web app.
+        if (webView.url != address) webView.loadUrl(address)
+    }
+
+    /** The address of the page [intent] asks for, when it carries one of the app's own links ([DeepLinks]). */
+    private fun linkedPage(intent: Intent?): String? {
+        if (intent?.action != Intent.ACTION_VIEW) return null
+        return DeepLinks.pageOf(intent.dataString)?.let { "$START_URL#$it" }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

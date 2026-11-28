@@ -115,4 +115,6 @@ dependencies {
     implementation(libs.androidx.activity)
     // WebViewAssetLoader (the app's files under a secure address) and WebMessageListener (one origin only).
     implementation(libs.androidx.webkit)
+
+    testImplementation(libs.junit)
 }
