@@ -2,6 +2,7 @@
 
 **The horror cinema of [SCARY](https://github.com/diamondrubinny/Scary), in the browser.**
 **Live:** https://diamondrubinny.github.io/stremio-scary/
+**Android (phones, tablets, Android TV):** [download the latest APK](https://github.com/diamondrubinny/stremio-scary/releases/latest/download/scary-web.apk) · [all builds](https://github.com/diamondrubinny/stremio-scary/releases) · [notes](docs/ANDROID.md)
 Work in progress. Spec and roadmap (Hebrew): [docs/PLAN.md](docs/PLAN.md). Spike findings: [docs/SPIKE.md](docs/SPIKE.md).
 
 > **Unofficial.** SCARY Web is built on the open-source code of Stremio Web. It is not made, endorsed or supported by
@@ -18,6 +19,8 @@ Work in progress. Spec and roadmap (Hebrew): [docs/PLAN.md](docs/PLAN.md). Spike
 SCARY Web היא גרסת הדפדפן של SCARY: מסך בית, גילוי וחיפוש של סרטי וסדרות אימה ומתח בלבד, על בסיס הקוד הפתוח של
 Stremio Web. **מוצר לא רשמי**, בלי חשבון, בלי התחברות, בלי פרסומות ובלי מעקב. האפיון ותוכנית הדרך:
 [docs/PLAN.md](docs/PLAN.md).
+
+**ל-Android (טלפון, טאבלט ו-Android TV):** [הורדת ה-APK העדכני](https://github.com/diamondrubinny/stremio-scary/releases/latest/download/scary-web.apk).
 
 ## Repository layout
 
