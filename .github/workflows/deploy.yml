@@ -1,5 +1,6 @@
 # SCARY Web: publish the web app to GitHub Pages (the preview site).
-# Runs when master changes, once a week (after SCARY publishes its new film feed), or by hand from the Actions tab. Needs Pages to be enabled once in the repository
+# Runs when master changes, once a day (after SCARY publishes its film feed, which is built daily at 02:41 UTC and takes
+# up to 90 minutes), or by hand from the Actions tab. Needs Pages to be enabled once in the repository
 # settings (Settings -> Pages -> Source: GitHub Actions). No secrets are used.
 name: Deploy preview
 
@@ -12,7 +13,7 @@ on:
       - "feed/**"
       - ".github/workflows/deploy.yml"
   schedule:
-    - cron: "17 4 * * 4"
+    - cron: "23 5 * * *"
   workflow_dispatch:
 
 permissions:

@@ -1,5 +1,5 @@
 # SCARY Web as an Android app: the web app packed into an APK (android/). Builds the feed and the web app, then the
-# APK, on every push; tests and lints it; and keeps the APK as a build artifact. What master holds is also published
+# APK, on every push and once a week; tests and lints it; and keeps the APK as a build artifact. What master holds is also published
 # as the repository's latest release, so one address always gives the newest APK:
 #   https://github.com/diamondrubinny/stremio-scary/releases/latest/download/scary-web.apk
 # No secrets are needed: without a signing key the APK is signed with the runner's debug key, which is another key in
@@ -17,6 +17,9 @@ on:
       - "feed/**"
       - ".github/workflows/android.yml"
   pull_request:
+  # Once a week, so the APK at the download address never carries catalogs older than that.
+  schedule:
+    - cron: "37 6 * * 5"
   workflow_dispatch:
 
 permissions:
@@ -49,9 +52,18 @@ jobs:
           node-version-file: web/.nvmrc
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
-      - name: Build SCARY's catalogs
+      # The app carries its catalogs inside the APK, so each build takes the newest film feed, like the site does. The
+      # feed is public data and is read as untrusted: a file that is refused is not used, and the bundled feed is.
+      - name: SCARY's catalogs, from the newest film feed (the bundled feed if that one cannot be used)
         working-directory: feed
-        run: npm run build
+        run: |
+          if curl -fsSL --max-time 60 -o data/latest.json https://github.com/diamondrubinny/Scary/releases/download/film-feed/feed.json \
+            && node src/cli.ts --feed data/latest.json --legacy data/legacy.json --out dist --min-films 4000; then
+            echo "Built from the newest feed."
+          else
+            echo "::warning::The newest feed could not be used; building from the bundled one."
+            npm run build
+          fi
       - name: Build the web app
         working-directory: web
         run: |
