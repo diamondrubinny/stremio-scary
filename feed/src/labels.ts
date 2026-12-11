@@ -10,6 +10,7 @@ export type Labels = Record<Language, string>;
 
 /** Home rows, in home-screen order. A row of the feed without a name here is left out. */
 export const ROW_LABELS: Record<string, Labels> = {
+    in_cinemas: {"en": "New in cinemas", "he": "חדש בקולנוע", "ar": "جديد السينما", "pt": "Novos nos cinemas", "ru": "Новинки кино"},
     new_nightmares: {"en": "New nightmares", "he": "סיוטים חדשים", "ar": "كوابيس جديدة", "pt": "Novos pesadelos", "ru": "Новые кошмары"},
     popular: {"en": "Everyone is watching", "he": "כולם צופים עכשיו", "ar": "الجميع يشاهد الآن", "pt": "Todo mundo está vendo", "ru": "Сейчас смотрят все"},
     max_fear: {"en": "The highest rated", "he": "הכי מדורגים", "ar": "الأعلى تقييمًا", "pt": "Os mais bem avaliados", "ru": "С самым высоким рейтингом"},
@@ -23,8 +24,32 @@ export const ROW_LABELS: Record<string, Labels> = {
     found_footage: {"en": "Found footage", "he": "פוטג' שנמצא", "ar": "لقطات عُثر عليها", "pt": "Found footage: gravações encontradas", "ru": "Найденная плёнка"},
     horror_comedy: {"en": "Laughing and screaming", "he": "צוחקים ומפחדים", "ar": "نضحك ونصرخ", "pt": "Rindo e gritando", "ru": "Смешно и страшно"},
     classics: {"en": "Classics you can't skip", "he": "קלאסיקות שאסור לפספס", "ar": "كلاسيكيات لا تُفوَّت", "pt": "Clássicos imperdíveis", "ru": "Классика, которую нельзя пропустить"},
+    teen_screams: {"en": "Teen screams", "he": "צרחות נעורים: Teen Screams", "ar": "صرخات المراهقين", "pt": "Gritos adolescentes", "ru": "Подростковые крики"},
+    witches: {"en": "Witches and covens", "he": "מכשפות", "ar": "ساحرات وطقوس", "pt": "Bruxas e sabás", "ru": "Ведьмы и шабаши"},
+    body_horror: {"en": "Body horror", "he": "אימת הגוף", "ar": "رعب الجسد", "pt": "Horror corporal", "ru": "Боди-хоррор"},
+    cosmic_horror: {"en": "Cosmic horror: beyond the stars", "he": "אימה קוסמית: מעבר לכוכבים", "ar": "رعب كوني: ما وراء النجوم", "pt": "Horror cósmico: além das estrelas", "ru": "Космический ужас: за пределами звёзд"},
+    animal_attacks: {"en": "When nature attacks", "he": "כשהטבע תוקף", "ar": "حين تهاجم الطبيعة", "pt": "Quando a natureza ataca", "ru": "Когда нападает природа"},
+    survival: {"en": "Survive till morning", "he": "לשרוד עד הבוקר", "ar": "النجاة حتى الصباح", "pt": "Sobreviva até de manhã", "ru": "Дожить до утра"},
+    giallo: {"en": "Giallo: black gloves", "he": "ג׳אלו: כפפות שחורות", "ar": "جيالو: قفازات سوداء", "pt": "Giallo: luvas negras", "ru": "Джалло: чёрные перчатки"},
+    classic_monsters: {"en": "Classic monsters", "he": "מפלצות קלאסיות", "ar": "وحوش كلاسيكية", "pt": "Monstros clássicos", "ru": "Классические чудовища"},
+    stephen_king: {"en": "From Stephen King", "he": "לפי סטיבן קינג", "ar": "عن روايات ستيفن كينغ", "pt": "Baseados em Stephen King", "ru": "По Стивену Кингу"},
+    asian_horror: {"en": "Asian horror", "he": "אימה אסייתית", "ar": "رعب آسيوي", "pt": "Terror asiático", "ru": "Азиатские ужасы"},
+    spanish_horror: {"en": "Horror in Spanish", "he": "אימה בספרדית", "ar": "رعب بالإسبانية", "pt": "Terror em espanhol", "ru": "Хоррор на испанском"},
+    european_horror: {"en": "European horror", "he": "אימה אירופית", "ar": "رعب أوروبي", "pt": "Terror europeu", "ru": "Европейский хоррор"},
     thrillers: {"en": "Dark thrillers", "he": "מותחנים אפלים", "ar": "أفلام إثارة قاتمة", "pt": "Suspenses sombrios", "ru": "Мрачные триллеры"},
+    crime_thriller: {"en": "Crime and investigation", "he": "מותחני פשע וחקירה", "ar": "جريمة وتحقيق", "pt": "Crime e investigação", "ru": "Преступления и расследования"},
+    series_fresh: {"en": "New horror series", "he": "סדרות אימה חדשות", "ar": "مسلسلات رعب جديدة", "pt": "Séries de terror novas", "ru": "Новые хоррор-сериалы"},
     series_must: {"en": "Horror series you can't skip", "he": "סדרות אימה שחובה לראות", "ar": "مسلسلات رعب لا تُفوَّت", "pt": "Séries de terror imperdíveis", "ru": "Хоррор-сериалы, которые нельзя пропустить"},
+    series_suspense: {"en": "Dark suspense series", "he": "סדרות מתח אפלות", "ar": "مسلسلات تشويق مظلمة", "pt": "Séries de suspense sombrio", "ru": "Мрачные сериалы-триллеры"},
+    series_ghosts: {"en": "Ghosts, demons and haunted houses", "he": "רוחות, שדים ובתים רדופים", "ar": "أشباح وشياطين وبيوت مسكونة", "pt": "Fantasmas, demônios e casas assombradas", "ru": "Призраки, демоны и дома с привидениями"},
+    series_monsters: {"en": "Zombies, vampires and monsters", "he": "זומבים, ערפדים ומפלצות", "ar": "زومبي ومصاصو دماء ووحوش", "pt": "Zumbis, vampiros e monstros", "ru": "Зомби, вампиры и чудовища"},
+    series_killers: {"en": "Killers and masks", "he": "רוצחים ומסכות", "ar": "قتلة وأقنعة", "pt": "Assassinos e máscaras", "ru": "Убийцы и маски"},
+    series_teen: {"en": "Teen screams", "he": "צרחות נעורים: Teen Screams", "ar": "صرخات المراهقين", "pt": "Gritos adolescentes", "ru": "Подростковые крики"},
+    series_crime_mystery: {"en": "Dark mysteries and crime", "he": "תעלומות ופשע אפל", "ar": "ألغاز وجرائم مظلمة", "pt": "Mistérios e crimes sombrios", "ru": "Мрачные тайны и преступления"},
+    series_anthology: {"en": "A new story every season", "he": "סיפור אחר בכל עונה", "ar": "قصة جديدة كل موسم", "pt": "Uma história nova a cada temporada", "ru": "Новая история каждый сезон"},
+    series_scifi_horror: {"en": "Horror and science fiction", "he": "אימה ומדע בדיוני", "ar": "رعب وخيال علمي", "pt": "Terror e ficção científica", "ru": "Ужасы и фантастика"},
+    series_comedy: {"en": "Horror with a grin", "he": "אימה עם חיוך", "ar": "رعب مع ابتسامة", "pt": "Terror com um sorriso", "ru": "Ужасы с усмешкой"},
+    series_classic: {"en": "Classic horror series", "he": "סדרות אימה קלאסיות", "ar": "مسلسلات رعب كلاسيكية", "pt": "Séries de terror clássicas", "ru": "Классические хоррор-сериалы"},
 };
 
 export const SUBGENRE_LABELS: Record<string, Labels> = {

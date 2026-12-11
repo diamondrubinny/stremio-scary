@@ -8,7 +8,7 @@ Work in progress. Spec and roadmap (Hebrew): [docs/PLAN.md](docs/PLAN.md). Spike
 > **Unofficial.** SCARY Web is built on the open-source code of Stremio Web. It is not made, endorsed or supported by
 > Stremio / Smart Code OOD. "Stremio" is their trademark.
 
-- Horror, thriller and mystery only: the home screen, discovery and search come from SCARY's weekly film feed.
+- Horror, thriller and mystery only: the home screen, discovery and search come from SCARY's film feed, taken up every day.
 - No account and no login. Your library and "continue watching" stay in this browser only.
 - No analytics, no ads, no tracking. Calls to Stremio's account API are blocked inside the app.
 - No video of its own: no hosted files, no sources, no recommended add-ons. Add-ons are yours to choose.

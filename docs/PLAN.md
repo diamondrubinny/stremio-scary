@@ -113,8 +113,18 @@ SCARY, ומתנהג כמו Stremio: ספרייה ו"המשך צפייה" מקו�
    ├─ feed סטטי (אותו origin): /feed/{lang}/manifest.json, catalog/…, search-index.json
    └─ stremio-video (נגן) ──► כתובות הזרמה מהתוספים של המשתמש / 127.0.0.1:11470
 
-GitHub Actions (שבועי): feed.json של SCARY ──► feed/ (מחולל TypeScript, אימות) ──► קבצים סטטיים ──► פריסה
+GitHub Actions (יומי, מ-11.12.2026): feed.json של SCARY ──► feed/ (מחולל TypeScript, אימות) ──► קבצים סטטיים ──► פריסה
 ```
+**סרטים וסדרות חדשים (עדכון 11.12.2026).** הפיד של SCARY נבנה כל יום (02:41 UTC) וגדל ל-10,159 כותרים ו-40 שורות,
+כולל "חדש בקולנוע" ו"סדרות אימה חדשות". SCARY Web מושכת אותו כל יום ב-05:23 UTC (`deploy.yml`) ומציגה את כל 40 השורות;
+השמות שלהן בחמש השפות הם של SCARY לטלוויזיה (`feed/src/labels.ts`). שורה שאין לה שם כאן לא מוצגת, ולכן כש-SCARY מוסיפה
+שורה צריך להוסיף את שמה גם כאן. משיכה ידנית, בלי לחכות לתזמון:
+
+```bash
+gh workflow run film-feed.yml -R diamondrubinny/Scary --ref main          # בונה את הפיד מחדש (20–90 דקות)
+gh workflow run deploy.yml -R diamondrubinny/stremio-scary --ref master   # מושך את הפיד העדכני לאתר (כ-3 דקות)
+```
+
 אין שרת, אין מסד נתונים, אין סודות, אין חשבונות. כל מצב המשתמש נשמר בדפדפן בלבד (localStorage).
 
 ### 5.1 "סכמת נתונים"
